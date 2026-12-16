@@ -70,6 +70,7 @@ class RAGPipeline:
         self.indexed = False
     
     def set_llm_client(self, llm_client):
+        """Define o cliente LLM para geração e verificação"""
         self.llm_client = llm_client
         self.generator.llm = llm_client
         self.verifier.llm = llm_client

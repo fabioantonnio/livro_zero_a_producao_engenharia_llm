@@ -29,6 +29,7 @@ class Chunker:
         if len(sentences) <= 1:
             return [text]
         
+        # Embed sentenças
         sent_embeddings = embedder.encode(sentences, show_progress=False)
         
         chunks = []
@@ -38,6 +39,7 @@ class Chunker:
         for i in range(1, len(sentences)):
             sim = float(np.dot(current_emb, sent_embeddings[i]))
             
+            # Verificar tamanho
             current_text = ' '.join(current_chunk)
             if len(current_text) > max_chunk_size or (sim < threshold and len(current_text) > min_chunk_size):
                 chunks.append(current_text)
@@ -45,6 +47,8 @@ class Chunker:
                 current_emb = sent_embeddings[i]
             else:
                 current_chunk.append(sentences[i])
+                # Média móvel do embedding (len já foi incrementado pelo append acima,
+                # então usamos len-1 como contador de sentenças anteriores)
                 current_emb = (current_emb * (len(current_chunk) - 1) + sent_embeddings[i]) / len(current_chunk)
         
         if current_chunk:
@@ -59,9 +63,9 @@ class Chunker:
             chunk_size=max_chunk_size,
             chunk_overlap=100,
             separators=[
-                "\n## ", "\n### ", "\n#### ",
-                "\n```",
-                "\n|",
+                "\n## ", "\n### ", "\n#### ",  # Headers
+                "\n```",                      # Code blocks
+                "\n|",                        # Tables
                 "\n\n", "\n", ". ", " ", ""
             ],
         )
@@ -96,6 +100,7 @@ class DocumentProcessor:
             content = doc['content']
             base_meta = doc.get('metadata', {})
             
+            # Chunking
             if self.chunker == 'fixed':
                 chunks = Chunker.fixed_size(content, **self.chunk_kwargs)
             elif self.chunker == 'semantic':
@@ -103,8 +108,9 @@ class DocumentProcessor:
             elif self.chunker == 'recursive':
                 chunks = Chunker.recursive_structure(content, **self.chunk_kwargs)
             else:
-                raise ValueError(f"Unknown chunker: {self.chunker}")
+                raise ValueError(f"Chunking desconhecido: {self.chunker}")
             
+            # Embeddings
             texts = [c for c in chunks if c.strip()]
             if not texts:
                 continue

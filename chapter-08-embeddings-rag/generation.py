@@ -11,8 +11,11 @@ class RAGGenerator:
         self.llm = llm_client
         self.max_context_tokens = max_context_tokens
     
-    def build_prompt(self, query: str, contexts: List[Dict],
+    def build_prompt(self, query: str, contexts: List[Dict], 
                      system_prompt: str = None) -> str:
+        """
+        contexts: [{'content': str, 'id': str, 'metadata': {...}}, ...]
+        """
         context_blocks = []
         for i, ctx in enumerate(contexts, 1):
             source_info = ctx.get('metadata', {}).get('source', f'Source {i}')
@@ -36,7 +39,7 @@ Question: {query}
 Answer:"""
         return prompt
     
-    def generate(self, query: str, contexts: List[Dict],
+    def generate(self, query: str, contexts: List[Dict], 
                  temperature: float = 0.1, max_tokens: int = 512) -> Dict:
         prompt = self.build_prompt(query, contexts)
         
@@ -47,15 +50,18 @@ Answer:"""
             stop=["\n\nQuestion:", "\n\nContext:"]
         )
         
+        # Extrair citações
         citations = self._extract_citations(response, len(contexts))
         
         return {
             'answer': response.strip(),
             'citations': citations,
             'sources_used': [c['id'] for c in contexts if c['id'] in citations],
+            'prompt_tokens': len(prompt.split()),  # aproximação
         }
     
     def _extract_citations(self, text: str, num_sources: int) -> List[Dict]:
+        """Extrai [Source X] do texto"""
         citations = []
         pattern = r'\[Source (\d+)\]'
         matches = re.findall(pattern, text)
@@ -66,6 +72,9 @@ Answer:"""
         return citations
 
 
+# ---------------------------------------------------------
+# ANTI-HALLUCINATION: VERIFICAÇÃO DE GROUNDING
+# ---------------------------------------------------------
 class GroundingVerifier:
     """Verifica se resposta está fundamentada nos contextos (Faithfulness)"""
     
@@ -73,11 +82,15 @@ class GroundingVerifier:
         self.llm = llm_client
     
     def verify(self, answer: str, contexts: List[Dict]) -> Dict:
+        """
+        Retorna: {'faithful': bool, 'unsupported_claims': [...], 'score': float}
+        """
         if self.llm is None:
             return {'faithful': None, 'unsupported_claims': ['LLM client not available'], 'score': None}
         
         context_str = "\n".join([f"[{i+1}] {c['content']}" for i, c in enumerate(contexts)])
         
+        # Escape braces to prevent f-string injection
         safe_answer = answer.replace('{', '{{').replace('}', '}}')
         safe_context = context_str.replace('{', '{{').replace('}', '}}')
         

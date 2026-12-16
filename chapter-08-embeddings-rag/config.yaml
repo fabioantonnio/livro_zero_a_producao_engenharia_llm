@@ -6,7 +6,7 @@ project:
 model:
   embed_model: "intfloat/e5-base-v2"
   embed_batch_size: 64
-  
+
 training:
   batch_size: 32
   epochs: 10
@@ -18,7 +18,7 @@ data:
   dataset: "banking77"
   data_dir: ./data
   num_workers: 4
-  
+
 # RAG específico
 chunking:
   chunker: recursive
