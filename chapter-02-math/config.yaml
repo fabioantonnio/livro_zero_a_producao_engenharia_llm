@@ -1,0 +1,12 @@
+# Hiperparâmetros, paths, seeds
+project:
+  name: "matematica-essencial-ia"
+  version: "1.0.0"
+
+libraries:
+  - numpy
+  - torch
+  - matplotlib
+  - scipy
+
+random_seed: 42
