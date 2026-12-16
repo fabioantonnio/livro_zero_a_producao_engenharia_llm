@@ -1,0 +1,25 @@
+# Hiperparâmetros, paths, seeds
+project:
+  name: "rnns-lstms-grues"
+  version: "1.0.0"
+
+model:
+  rnn_type: lstm
+  embed_dim: 256
+  hidden_size: 512
+  num_layers: 2
+  dropout: 0.2
+  tie_weights: true
+
+training:
+  batch_size: 64
+  epochs: 10
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  random_seed: 42
+
+data:
+  dataset: shakespeare
+  seq_len: 100
+  vocab_size: null  # será preenchido automaticamente
