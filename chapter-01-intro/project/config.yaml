@@ -1,0 +1,30 @@
+# Hiperparâmetros, paths, seeds
+project:
+  name: "classificador-intencao-bancaria77"
+  version: "1.0.0"
+
+data:
+  dataset: "PolyAI/banking77"
+  train_split: 9003
+  val_split: 1000
+  test_split: 1000
+  total_samples: 13083
+  num_classes: 77
+
+models:
+  baseline_tfidf:
+    algorithm: "TF-IDF + LogisticRegression"
+    target_val_acc: 0.88
+    target_test_acc: 0.87
+  baseline_mlp:
+    algorithm: "MLP + SBERT embeddings"
+    target_val_acc: 0.93
+    target_test_acc: 0.92
+  baseline_llm:
+    algorithm: "Few-shot LLM"
+    target_val_acc: 0.90
+    target_test_acc: 0.89
+
+training:
+  random_state: 42
+  cv_folds: 5
