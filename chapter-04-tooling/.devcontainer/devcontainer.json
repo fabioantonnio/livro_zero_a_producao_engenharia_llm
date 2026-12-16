@@ -1,0 +1,58 @@
+{
+  "name": "ML Project Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "target": "runtime",
+    "args": {
+      "PYTHON_VERSION": "3.11"
+    }
+  },
+  "runtime": "nvidia",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-azuretools.vscode-docker",
+        "github.vscode-pull-request-github",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "visualstudioexptteam.vscodeintellicode",
+        "wandb.wandb-vscode"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.ruffEnabled": true,
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit"
+        },
+        "ruff.enable": true,
+        "ruff.organizeImports": true,
+        "mypy.enabled": true
+      }
+    }
+  },
+  "mounts": [
+    "source=${localWorkspaceFolder}/data,target=/app/data,type=bind,consistency=cached",
+    "source=${localWorkspaceFolder}/models,target=/app/models,type=bind,consistency=cached",
+    "source=${localWorkspaceFolder}/notebooks,target=/app/notebooks,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.cache/huggingface,target=/home/appuser/.cache/huggingface,type=bind",
+    "source=${localEnv:HOME}/.cache/wandb,target=/home/appuser/.cache/wandb,type=bind"
+  ],
+  "runArgs": [
+    "--gpus", "all",
+    "--shm-size", "32gb",
+    "--ulimit", "memlock=-1",
+    "--ulimit", "stack=67108864"
+  ],
+  "remoteUser": "appuser",
+  "postCreateCommand": "uv sync --all-extras && pre-commit install",
+  "forwardPorts": [8888, 5000, 9000, 9001],
+  "portsAttributes": {
+    "8888": { "label": "Jupyter Lab", "onAutoForward": "notify" },
+    "5000": { "label": "MLflow UI", "onAutoForward": "notify" }
+  }
+}

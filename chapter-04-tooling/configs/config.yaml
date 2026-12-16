@@ -1,0 +1,77 @@
+# configs/config.yaml
+# @package _global_
+defaults:
+  - override /data: mnist
+  - override /model: mlp
+  - override /trainer: default
+  - override /optimizer: adamw
+  - override /scheduler: cosine_warmup
+  - override /callbacks: default
+  - _self_
+
+# Metadata do experimento
+experiment:
+  name: "mlp-mnist-baseline"
+  project: "meu-livro-ia"
+  tags: ["part1", "chapter4", "baseline"]
+  notes: "MLP baseline no MNIST para validar stack de ferramentas"
+  seed: 42
+
+# Hardware / Distribuído
+hardware:
+  accelerator: "gpu"      # cpu, gpu, tpu, auto
+  devices: 1              # int, "auto", ou lista [0, 1]
+  precision: "bf16-mixed" # 32-true, 16-mixed, bf16-mixed, transformers-engine-fp8
+  num_nodes: 1
+  strategy: "auto"        # auto, ddp, fsdp, deepspeed
+
+# Logging
+logging:
+  wandb:
+    enabled: true
+    entity: null          # null = default entity
+    log_model: true       # Logar checkpoints como artefatos
+    watch: "gradients"    # false, gradients, parameters, all
+  mlflow:
+    enabled: true
+    tracking_uri: "http://mlflow:5000"
+    experiment_name: "mlp-mnist"
+  tensorboard:
+    enabled: true
+    save_dir: "logs/tensorboard"
+  console:
+    level: "INFO"
+    rich: true
+
+# Checkpointing
+checkpoint:
+  dirpath: "models/checkpoints"
+  filename: "{epoch:03d}-{val_acc:.4f}"
+  monitor: "val_acc"
+  mode: "max"
+  save_top_k: 3
+  save_last: true
+  every_n_epochs: 1
+  verbose: true
+
+# Early Stopping
+early_stopping:
+  monitor: "val_loss"
+  patience: 10
+  mode: "min"
+  min_delta: 0.001
+  verbose: true
+
+# Profiler
+profiler:
+  enabled: false
+  dirpath: "logs/profiler"
+  schedule:
+    wait: 1
+    warmup: 1
+    active: 3
+    repeat: 2
+  on_trace_ready: "tensorboard"
+  record_shapes: true
+  profile_memory: true
+  with_stack: true

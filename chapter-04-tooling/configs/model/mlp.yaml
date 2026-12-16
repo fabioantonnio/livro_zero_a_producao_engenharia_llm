@@ -1,0 +1,12 @@
+# configs/model/mlp.yaml
+# @package _global_.model
+_target_: meu_projeto.models.mlp.MLP
+config:
+  _target_: meu_projeto.config.MLPConfig
+  input_dim: 784
+  hidden_dims: [512, 256]
+  output_dim: 10
+  activation: "gelu"
+  dropout: 0.1
+  bias: true
+  init_std: 0.02
