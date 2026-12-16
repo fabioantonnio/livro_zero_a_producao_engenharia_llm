@@ -18,21 +18,12 @@ def relu_grad(x: np.ndarray) -> np.ndarray:
     # Derivada: 1 se x > 0, else 0
     return (x > 0).astype(x.dtype)
 
-def gelu(x: np.ndarray) -> np.ndarray:
-    # Aproximação tanh (padrão em transformers)
-    # GELU(x) ≈ 0.5 * x * (1 + tanh(sqrt(2/pi) * (x + 0.044715 * x^3)))
-    sqrt_2_over_pi = np.sqrt(2.0 / np.pi)
-    coef = 0.044715
-    return 0.5 * x * (1.0 + np.tanh(sqrt_2_over_pi * (x + coef * x**3)))
+def sigmoid(x: np.ndarray) -> np.ndarray:
+    return 1 / (1 + np.exp(-np.clip(x, -500, 500)))
 
-def gelu_grad(x: np.ndarray) -> np.ndarray:
-    # Derivada da aproximação tanh do GELU (correta)
-    sqrt_2_over_pi = np.sqrt(2.0 / np.pi)
-    coef = 0.044715
-    u = sqrt_2_over_pi * (x + coef * x**3)
-    tanh_u = np.tanh(u)
-    sech2_u = 1.0 - tanh_u**2  # sech^2 = 1 - tanh^2
-    return 0.5 * (1.0 + tanh_u) + 0.5 * x * sech2_u * sqrt_2_over_pi * (1.0 + 3.0 * coef * x**2)
+def sigmoid_grad(x: np.ndarray) -> np.ndarray:
+    s = sigmoid(x)
+    return s * (1 - s)
 
 def softmax(logits: np.ndarray, axis: int = -1) -> np.ndarray:
     # Numericamente estável: subtrai max
