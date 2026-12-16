@@ -1,0 +1,24 @@
+# Hiperparâmetros, paths, seeds
+project:
+  name: "cnns-visao-computacional"
+  version: "1.0.0"
+
+model:
+  architecture: resnet50
+  num_classes: 1000
+  input_channels: 3
+  pretrained: true
+
+training:
+  batch_size: 256
+  epochs: 90
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 1e-4
+  random_seed: 42
+
+data:
+  dataset: ImageNet
+  data_dir: ./data
+  num_workers: 4
+  image_size: 224
