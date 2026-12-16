@@ -1,0 +1,23 @@
+# Arquivos de geração do livro (não são códigos de aprendizado)
+gerar_pdf_cap01.py
+capitulos_reestruturados/
+
+# PDFs gerados
+*.pdf
+
+# Ambientes virtuais
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
