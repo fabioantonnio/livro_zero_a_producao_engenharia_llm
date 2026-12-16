@@ -1,0 +1,24 @@
+# Hiperparâmetros, paths, seeds
+project:
+  name: "mingpt-transformers"
+  version: "1.0.0"
+
+model:
+  vocab_size: 50257
+  d_model: 384
+  num_heads: 6
+  num_layers: 6
+  max_seq_len: 256
+  dropout: 0.1
+
+training:
+  batch_size: 32
+  epochs: 10
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  grad_clip: 1.0
+  random_seed: 42
+
+data:
+  dataset: tiny_stories
+  max_seq_len: 256
