@@ -1,0 +1,25 @@
+slo:
+  - name: availability
+    description: "Disponibilidade do sistema"
+    sli: availability
+    target: 0.999
+    window: "1h"
+    alert_on_burn_rate: 2.0
+  - name: latency_p95
+    description: "Latência p95"
+    sli: latency_p95
+    target: 2000.0
+    window: "1h"
+    alert_on_burn_rate: 2.0
+  - name: error_rate
+    description: "Taxa de erro"
+    sli: error_rate
+    target: 0.01
+    window: "1h"
+    alert_on_burn_rate: 2.0
+  - name: cost_per_request
+    description: "Custo por requisição"
+    sli: cost_per_request
+    target: 0.01
+    window: "24h"
+    alert_on_burn_rate: 2.0
