@@ -1,22 +1,14 @@
-# FastAPI / Gradio demo
+# FastAPI demo
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
 import os
 
-app = FastAPI(title="Classificador de Intenção Bancária")
-
-class TextoEntrada(BaseModel):
-    texto: str
-
-class PredicaoSaida(BaseModel):
-    intencao: str
-    confianca: float
-
-# Carregar modelo na inicialização
 modelo = None
-@app.on_event("startup")
-def carregar_modelo():
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     global modelo
     modelo_path = "models/baseline_tfidf.pkl"
     if os.path.exists(modelo_path):
@@ -24,6 +16,19 @@ def carregar_modelo():
         print("✅ Modelo carregado com sucesso")
     else:
         print("⚠️  Modelo não encontrado. Treine primeiro com: python train.py --model tfidf")
+    yield
+
+app = FastAPI(title="Classificador de Intenção Bancária", lifespan=lifespan)
+
+
+class TextoEntrada(BaseModel):
+    texto: str
+
+
+class PredicaoSaida(BaseModel):
+    intencao: str
+    confianca: float
+
 
 @app.get("/")
 def root():

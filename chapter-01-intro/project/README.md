@@ -27,6 +27,8 @@ project/
 
 ## Como rodar
 
+Todos os comandos abaixo devem ser executados a partir da pasta `chapter-01-intro/` (a pasta pai de `project/`).
+
 ### 1. Instalar dependências
 ```bash
 pip install -r requirements.txt
@@ -34,22 +36,22 @@ pip install -r requirements.txt
 
 ### 2. Baixar dados
 ```bash
-python project/data/download.py
+python data/download.py
 ```
 
 ### 3. Treinar baseline TF-IDF
 ```bash
-python project/train.py --model tfidf
+python train.py --model tfidf
 ```
 
 ### 4. Avaliar modelo
 ```bash
-python project/eval.py models/baseline_tfidf.pkl
+python eval.py models/baseline_tfidf.pkl
 ```
 
 ### 5. Servir API
 ```bash
-python project/serve.py
+python serve.py
 ```
 Acesse http://localhost:8000/docs para testar a API interativa.
 

@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from data.download import download_and_save
 from models.baseline_tfidf import treinar_baseline_tfidf
-from models.baseline_mlp import treinar_baseline_mlp
+from models.baseline_mlp import gerar_embeddings, treinar_baseline_mlp
 from models.baseline_llm import classificar_com_llm
 
 def carregar_dados():
@@ -42,7 +42,10 @@ def main():
     if args.model == 'tfidf':
         treinar_baseline_tfidf(X_train, y_train, X_val, y_val)
     elif args.model == 'mlp':
-        treinar_baseline_mlp(X_train, y_train, X_val, y_val)
+        # Gerar embeddings antes de treinar o MLP (ele espera vetores numéricos, não textos brutos)
+        X_train_emb = gerar_embeddings(X_train)
+        X_val_emb   = gerar_embeddings(X_val)
+        treinar_baseline_mlp(X_train_emb, y_train, X_val_emb, y_val)
     elif args.model == 'llm':
         # Para LLM, apenas exemplos few-shot
         exemplos = [
