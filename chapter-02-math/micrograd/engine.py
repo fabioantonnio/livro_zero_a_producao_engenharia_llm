@@ -2,7 +2,7 @@
 Engine: Topological sort + backward pass for Value objects.
 """
 
-from value import Value
+from .value import Value
 
 
 def topological_sort(root: Value):

@@ -115,7 +115,7 @@ def make_param_forward(param_name, base_params, x, y):
     return forward
 
 print("\n=== Verificação Numérica (Finite Differences) ===")
-base_params = {'W1': W1, 'b1': b1, 'W2': W2, 'b2': b2}
+base_params = {'W1': W1, 'b1': b1, 'W2': W2, 'b2': b2, 'x': x}
 
 for name, grad_analytic in [
     ('W2', dL_dW2), ('b2', dL_db2),

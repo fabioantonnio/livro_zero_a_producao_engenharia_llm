@@ -105,7 +105,7 @@ def test_mlp():
 
     # Verificar que todos os parâmetros têm gradiente
     for p in model.parameters():
-        assert p.grad != 0.0 or p.grad == 0.0  # gradiente existe
+        assert p.grad is not None  # garante que o gradiente foi computado
 
     print("✅ test_mlp passou")
 

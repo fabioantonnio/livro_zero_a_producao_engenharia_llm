@@ -10,7 +10,7 @@ micrograd/
 ├── nn.py             # Neuron, Layer, MLP usando Value
 ├── engine.py         # Topological sort + backward pass
 ├── test_micrograd.py # Testes contra PyTorch
-├── demo.ipynb        # Visualização de computational graph
+├── __init__.py       # Torna micrograd um pacote Python
 └── README.md
 ```
 
